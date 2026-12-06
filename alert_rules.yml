@@ -1,0 +1,29 @@
+groups:
+  - name: website_monitor_alerts
+    rules:
+      - alert: WebsiteDown
+        expr: website_up == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Website {{ $labels.name }} is DOWN"
+          description: "{{ $labels.url }} has been unreachable or returning HTTP >= 400 for more than 15 seconds."
+
+      - alert: HighWebsiteLatency
+        expr: website_response_ms > 2000
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High latency on {{ $labels.name }}"
+          description: "{{ $labels.url }} response time is {{ $value }} ms (threshold: 2000 ms)."
+
+      - alert: SSLCertificateExpiringSoon
+        expr: website_ssl_days_remaining < 15 and website_ssl_days_remaining >= 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "SSL certificate expiring soon for {{ $labels.name }}"
+          description: "SSL certificate for {{ $labels.url }} expires in {{ $value }} days."

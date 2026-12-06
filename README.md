@@ -21,7 +21,7 @@
 - 🔭 **Dual-Mode Prometheus Metrics (`/metrics`)**:
   - Serves strictly formatted Prometheus 0.0.4 metric families (`website_up`, `website_response_ms`) to scrapers.
   - Serves a rich, styled in-browser Metrics Inspector for human visitors.
-- 🐳 **Complete Docker Stack**: Pre-configured `docker-compose.yml` linking the Website Monitor, Prometheus server, and Grafana.
+- 🐳 **Complete Docker Stack**: Pre-configured `docker-compose.yml` linking the Website Monitor, Prometheus server, Prometheus Alertmanager, and Grafana.
 - ⚙️ **CI/CD Ready**: Includes a `Jenkinsfile` for automated Maven packaging and Docker image building.
 
 ---
@@ -62,10 +62,12 @@
 │               └── monitor/
 │                   └── Monitor.java     # Complete standalone Java 17 monitor & web server
 ├── Dockerfile                           # Multi-stage build (Maven -> Eclipse Temurin JRE)
-├── docker-compose.yml                   # Service orchestration (Monitor, Prometheus, Grafana)
+├── docker-compose.yml                   # Service orchestration (Monitor, Prometheus, Alertmanager, Grafana)
 ├── Jenkinsfile                          # CI/CD pipeline definition
 ├── pom.xml                              # Maven build configuration
-├── prometheus.yml                       # Prometheus scrape target configuration
+├── prometheus.yml                       # Prometheus scrape & alerting configuration
+├── alert_rules.yml                      # Prometheus alerting rules (down, latency, SSL)
+├── alertmanager.yml                     # Alertmanager routing and receiver configuration
 ├── .gitignore                           # Git ignore rules for build artifacts
 └── README.md                            # Project documentation
 ```
@@ -96,6 +98,7 @@ docker compose up --build -d
 | **WebPulse Dashboard** | [http://localhost:8080](http://localhost:8080) | *None* | Interactive monitor dashboard & controls |
 | **Metrics Inspector** | [http://localhost:8080/metrics](http://localhost:8080/metrics) | *None* | Live Prometheus metrics exposition |
 | **Prometheus Server** | [http://localhost:9090](http://localhost:9090) | *None* | Metric scraping & time-series database |
+| **Prometheus Alertmanager** | [http://localhost:9093](http://localhost:9093) | *None* | Alert routing, deduplication & notifications |
 | **Grafana Dashboard** | [http://localhost:3000](http://localhost:3000) | `admin` / `admin` | Advanced metric visualizations & graphs |
 
 ---
